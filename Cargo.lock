@@ -213,7 +213,7 @@ dependencies = [
 
 [[package]]
 name = "dns"
-version = "0.6.1"
+version = "0.6.3"
 dependencies = [
  "arc-swap",
  "duckdb-loadable-macros",

@@ -12,7 +12,7 @@ The extension provides three lookup scalar functions:
 
 1. **`reverse_dns_lookup(ip_address)`**: Takes a mandatory `ip_address` IPv4 or IPv6 address string and returns the resolved hostname as a VARCHAR, or NULL on error
 
-2. **`dns_lookup(hostname, [record_type])`**: Takes a mandatory `hostname` string, and an optional `record_type` string. Supported record types: A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA (parsed in `parse_record_type()`; see https://docs.rs/hickory-proto/0.26.1/hickory_proto/rr/record_type/enum.RecordType.html#variants for all hickory record types). Returns the first resolved IPv4 address as a VARCHAR if `record_type` is not specified, or the first record of the specified `record_type` as a VARCHAR, or NULL on error.
+2. **`dns_lookup(hostname, [record_type])`**: Takes a mandatory `hostname` string, and an optional `record_type` string. Supported record types: A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA, CERT (parsed in `parse_record_type()`; see https://docs.rs/hickory-proto/0.26.1/hickory_proto/rr/record_type/enum.RecordType.html#variants for all hickory record types). Returns the first resolved IPv4 address as a VARCHAR if `record_type` is not specified, or the first record of the specified `record_type` as a VARCHAR, or NULL on error.
 
 3. **`dns_lookup_all(hostname, [record_type])`**: Takes a mandatory `hostname` string, and an optional `record_type` string (same types as above). Returns all resolved IPv4 addresses as a VARCHAR[] if `record_type` is not specified, or a VARCHAR array of all resolved records of the specified `record_type`, or NULL on error.
 

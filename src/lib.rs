@@ -303,7 +303,7 @@ async fn dns_lookup_all_async(
 /// * `record_type_str` - String containing the record type (case-insensitive)
 ///
 /// # Supported Types
-/// A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA
+/// A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA, CERT
 ///
 /// # Returns
 /// * `Ok(RecordType)` - Successfully parsed record type
@@ -322,6 +322,7 @@ fn parse_record_type(record_type_str: &str) -> std::result::Result<RecordType, B
         "SRV" => Ok(RecordType::SRV),
         "TXT" => Ok(RecordType::TXT),
         "CAA" => Ok(RecordType::CAA),
+        "CERT" => Ok(RecordType::CERT),
         _ => Err(format!("Unsupported record type: {}", record_type_str).into()),
     }
 }
@@ -467,7 +468,7 @@ impl ScalarCallbacks for ReverseDnsLookup {
 ///   - Returns NULL on error
 ///
 /// # Supported Record Types
-/// A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA
+/// A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA, CERT
 ///
 /// # Examples
 /// ```sql
@@ -550,7 +551,7 @@ impl ScalarCallbacks for DnsLookup {
 ///   - Returns NULL on error
 ///
 /// # Supported Record Types
-/// A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA
+/// A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA, CERT
 ///
 /// # Examples
 /// ```sql
@@ -995,7 +996,7 @@ pub fn extension_entrypoint(extension: &Extension) -> Result<()> {
                 .return_type(String::logical_type(extension)?)
                 .documentation(if with_record_type {
                     function_docs(
-                        "Returns the first DNS record of record_type for hostname. Supported types (case-insensitive): A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA. Returns NULL for NULL arguments, an unsupported type, or a failed lookup.",
+                        "Returns the first DNS record of record_type for hostname. Supported types (case-insensitive): A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA, CERT. Returns NULL for NULL arguments, an unsupported type, or a failed lookup.",
                         "dns_lookup('google.com', 'MX')",
                     )
                 } else {
@@ -1013,7 +1014,7 @@ pub fn extension_entrypoint(extension: &Extension) -> Result<()> {
                 .return_type(List::<String>::logical_type(extension)?)
                 .documentation(if with_record_type {
                     function_docs(
-                        "Returns all DNS records of record_type for hostname as a VARCHAR array. Supported types (case-insensitive): A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA. Returns NULL for NULL arguments, an unsupported type, or a failed lookup.",
+                        "Returns all DNS records of record_type for hostname as a VARCHAR array. Supported types (case-insensitive): A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA, CERT. Returns NULL for NULL arguments, an unsupported type, or a failed lookup.",
                         "dns_lookup_all('google.com', 'TXT')",
                     )
                 } else {

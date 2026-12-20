@@ -6,7 +6,7 @@ A DuckDB extension for performing DNS lookups and reverse DNS lookups, written i
 
 - **Forward DNS Lookup**: Resolve hostnames to IPv4 addresses or other DNS record types
 - **Reverse DNS Lookup**: Resolve IPv4 and IPv6 addresses to hostnames
-- **Multiple Record Types**: Query A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA records
+- **Multiple Record Types**: Query A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA, CERT records
 - **Configurable DNS Resolver**: Switch between DNS providers (Google, Cloudflare, Quad9) with instant configuration changes
 - **Configurable Concurrency Limit**: Control the number of concurrent DNS requests to prevent TCP connection exhaustion (default: 50)
 - **Configurable Cache Size**: Adjust the DNS cache size for optimal performance (default: 4096 entries)
@@ -43,7 +43,7 @@ Performs a forward DNS lookup to resolve a hostname to its first IPv4 address, o
 
 **Parameters:**
 - `hostname` (VARCHAR): The hostname to resolve
-- `record_type` (VARCHAR, optional): The DNS record type to query. Supported types: `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`, `CAA`
+- `record_type` (VARCHAR, optional): The DNS record type to query. Supported types: `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`, `CAA`, `CERT` 
 
 **Returns:** VARCHAR - The first resolved record (IPv4 address if no record_type specified, or first record of specified type), or NULL on error
 
@@ -72,7 +72,7 @@ Performs a forward DNS lookup to resolve a hostname to all its IPv4 addresses, o
 
 **Parameters:**
 - `hostname` (VARCHAR): The hostname to resolve
-- `record_type` (VARCHAR, optional): The DNS record type to query. Supported types: `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`, `CAA`
+- `record_type` (VARCHAR, optional): The DNS record type to query. Supported types: `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`, `CAA`, `CERT` 
 
 **Returns:** VARCHAR[] - An array of all resolved records (all IPv4 addresses if no record_type specified, or all records of specified type), or NULL on error
 
@@ -530,7 +530,7 @@ All functions:
 - Implement vectorized processing for efficiency
 - Validate input formats (IPv4 or IPv6 for reverse lookup)
 - Use hickory-resolver with global cached instance for consistent resolution
-- Support multiple DNS record types: A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA
+- Support multiple DNS record types: A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT, CAA, CERT 
 - Return VARCHAR, VARCHAR[], or table results, or NULL on error
 - Process inputs in batches for efficiency
 - Handle NULL inputs gracefully
